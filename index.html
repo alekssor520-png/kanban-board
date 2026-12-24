@@ -13,23 +13,45 @@
       <h1>Kanban-доска</h1>
       <p class="subtitle">От идеи до релиза — все задачи в одном месте.</p>
     </div>
-    <button class="primary" id="addTaskBtn">＋ Новая задача</button>
+    <div class="header-actions">
+      <span id="userInfo" class="user-info" hidden></span>
+      <button class="secondary" id="logoutBtn" type="button" hidden>Выйти</button>
+      <button class="primary" id="addTaskBtn" hidden>＋ Новая задача</button>
+    </div>
   </header>
 
   <main>
-    <section class="summary" aria-label="Сводка по задачам">
-      <div class="summary-card"><span>Всего задач</span><strong id="totalCount">0</strong></div>
-      <div class="summary-card"><span>В работе</span><strong id="activeCount">0</strong></div>
-      <div class="summary-card"><span>Завершено</span><strong id="doneCount">0</strong></div>
-      <div class="summary-card progress-card"><div><span>Прогресс релиза</span><strong id="progressLabel">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+    <section class="auth-panel" id="authPanel">
+      <div class="auth-copy">
+        <h2 id="authTitle">Вход в Kanban-доску</h2>
+        <p id="authDescription">Войди, чтобы видеть и сохранять свои задачи в облачной базе данных.</p>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label>Email<input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>Пароль<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Не менее 6 символов"></label>
+        <div class="auth-actions">
+          <button class="primary" id="authSubmit" type="submit">Войти</button>
+          <button class="text-button" id="authModeBtn" type="button">Создать аккаунт</button>
+        </div>
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Поиск по задачам…" aria-label="Поиск по задачам">
-      <span class="hint">Перетаскивайте карточки между колонками или меняйте этап в карточке.</span>
-    </div>
+    <div id="appContent" hidden>
+      <section class="summary" aria-label="Сводка по задачам">
+        <div class="summary-card"><span>Всего задач</span><strong id="totalCount">0</strong></div>
+        <div class="summary-card"><span>В работе</span><strong id="activeCount">0</strong></div>
+        <div class="summary-card"><span>Завершено</span><strong id="doneCount">0</strong></div>
+        <div class="summary-card progress-card"><div><span>Прогресс релиза</span><strong id="progressLabel">0%</strong></div><div class="progress"><span id="progressBar"></span></div></div>
+      </section>
 
-    <section class="board" id="board" aria-label="Kanban-доска"></section>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Поиск по задачам…" aria-label="Поиск по задачам">
+        <span class="hint">Перетаскивайте карточки между колонками или меняйте этап в карточке.</span>
+      </div>
+
+      <section class="board" id="board" aria-label="Kanban-доска"></section>
+    </div>
   </main>
 
   <dialog id="taskDialog">
@@ -38,12 +60,21 @@
       <input type="hidden" id="taskId">
       <label>Название<input id="taskName" required maxlength="100" placeholder="Например, описать API авторизации"></label>
       <label>Описание<textarea id="taskDescription" rows="4" maxlength="1000" placeholder="Кратко опишите, что нужно сделать"></textarea></label>
+      <label>Компания<input id="taskCompany" maxlength="120" placeholder="Например, Топол"></label>
+      <label>Лейблы<input id="taskLabels" placeholder="Через запятую, например: Топол, срочно"></label>
+      <label>Приоритет<select id="taskPriority">
+        <option value="Низкий">Низкий</option>
+        <option value="Средний" selected>Средний</option>
+        <option value="Высокий">Высокий</option>
+        <option value="Критический">Критический</option>
+      </select></label>
       <label>Этап<select id="taskStage"></select></label>
-      <div class="dialog-actions"><button type="button" class="secondary" id="cancelBtn">Отмена</button><button class="primary" type="submit">Сохранить</button></div>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelBtn">Отмена</button><button class="primary" id="saveTaskBtn" type="submit">Сохранить</button></div>
     </form>
   </dialog>
 
-  <footer>Данные сохраняются автоматически в этом браузере на этом устройстве.</footer>
+  <footer>Задачи хранятся в Supabase и доступны после входа в аккаунт.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
